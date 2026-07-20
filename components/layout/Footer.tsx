@@ -7,7 +7,8 @@ const FOOTER_LINKS: { heading: string; links: { href: string; label: string }[] 
     heading: "Company",
     links: [
       { href: "/about", label: "About Us" },
-      { href: "/portfolio", label: "Portfolio" },
+      { href: "/careers", label: "Careers" },
+      { href: "/partners", label: "Partners" },
       { href: "/contact", label: "Contact" },
     ],
   },
@@ -15,7 +16,17 @@ const FOOTER_LINKS: { heading: string; links: { href: string; label: string }[] 
     heading: "Work",
     links: [
       { href: "/services", label: "Services" },
+      { href: "/industries", label: "Industries" },
+      { href: "/portfolio", label: "Portfolio" },
       { href: "/products", label: "Products" },
+    ],
+  },
+  {
+    heading: "Resources",
+    links: [
+      { href: "/research", label: "Research & Innovation" },
+      { href: "/engagement-models", label: "Engagement Models" },
+      { href: "/blog", label: "Insights" },
     ],
   },
   {
@@ -30,7 +41,7 @@ const FOOTER_LINKS: { heading: string; links: { href: string; label: string }[] 
 export default function Footer() {
   return (
     <footer className="border-t border-border bg-navy text-white">
-      <Container className="grid grid-cols-1 gap-10 py-16 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+      <Container className="grid grid-cols-1 gap-10 py-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1fr]">
         <div>
           <div className="flex items-center gap-2">
             <Image

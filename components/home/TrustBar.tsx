@@ -1,11 +1,4 @@
-const INDUSTRIES = [
-  "Education",
-  "Finance",
-  "Enterprise & MIS",
-  "Retail",
-  "Manufacturing",
-  "Public Sector",
-];
+import { industries } from "@/lib/data/industries";
 
 export default function TrustBar() {
   return (
@@ -15,9 +8,9 @@ export default function TrustBar() {
           Trusted across industries
         </span>
         <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 sm:justify-end">
-          {INDUSTRIES.map((industry) => (
-            <span key={industry} className="text-sm font-medium text-navy/70">
-              {industry}
+          {industries.map((industry) => (
+            <span key={industry.slug} className="text-sm font-medium text-navy/70">
+              {industry.name}
             </span>
           ))}
         </div>

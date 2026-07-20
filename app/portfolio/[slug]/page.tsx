@@ -1,0 +1,96 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import Section from "@/components/ui/Section";
+import CtaBand from "@/components/shared/CtaBand";
+import PageHero from "@/components/shared/PageHero";
+import { caseStudies } from "@/lib/data/case-studies";
+
+export function generateStaticParams() {
+  return caseStudies.map((project) => ({ slug: project.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const project = caseStudies.find((c) => c.slug === slug);
+  if (!project) return {};
+  return {
+    title: project.title,
+    description: project.outcome,
+  };
+}
+
+export default async function CaseStudyDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const project = caseStudies.find((c) => c.slug === slug);
+
+  if (!project) {
+    notFound();
+  }
+
+  return (
+    <>
+      <PageHero eyebrow={project.industry} title={project.title} />
+
+      <Section>
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-3">
+          <div className="lg:col-span-2 lg:space-y-10">
+            <div>
+              <h2 className="font-display text-xl font-semibold text-navy">
+                The Challenge
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
+                {project.challenge}
+              </p>
+            </div>
+            <div className="mt-10 lg:mt-0">
+              <h2 className="font-display text-xl font-semibold text-navy">
+                The Solution
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
+                {project.solution}
+              </p>
+            </div>
+            <div className="mt-10 lg:mt-0">
+              <h2 className="font-display text-xl font-semibold text-navy">
+                The Outcome
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
+                {project.outcome}
+              </p>
+            </div>
+          </div>
+
+          <div className="border-t border-border pt-8 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+            <h2 className="text-sm font-semibold uppercase tracking-widest text-muted">
+              Technologies
+            </h2>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {project.technologies.map((tech) => (
+                <li
+                  key={tech}
+                  className="rounded-full border border-border px-3 py-1 text-xs font-medium text-navy"
+                >
+                  {tech}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </Section>
+
+      <CtaBand
+        title="Have a similar challenge?"
+        description="Let's talk about what it would take to solve it."
+        ctaLabel="Let's Talk"
+      />
+    </>
+  );
+}

@@ -1,0 +1,61 @@
+import type { Metadata } from "next";
+import Card from "@/components/ui/Card";
+import Section from "@/components/ui/Section";
+import SectionHeading from "@/components/ui/SectionHeading";
+import CtaBand from "@/components/shared/CtaBand";
+import PageHero from "@/components/shared/PageHero";
+import { values } from "@/lib/data/about";
+
+export const metadata: Metadata = {
+  title: "Careers",
+  description: "Why work at Lomis.AI, and how to reach us about future openings.",
+};
+
+export default function CareersPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="Careers"
+        title="Help us build what comes next"
+        description="We're a small, AI-first team that treats every engagement as a chance to build something that actually ships."
+      />
+
+      <Section>
+        <SectionHeading eyebrow="Life at Lomis" title="How we work" />
+        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {values.map((value) => (
+            <Card key={value.name}>
+              <h3 className="font-display text-lg font-semibold text-navy">
+                {value.name}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">
+                {value.description}
+              </p>
+            </Card>
+          ))}
+        </div>
+      </Section>
+
+      <Section className="bg-surface">
+        <div className="mx-auto max-w-2xl text-center">
+          <span className="text-sm font-semibold uppercase tracking-widest text-accent">
+            Open Positions
+          </span>
+          <h2 className="mt-3 font-display text-2xl font-semibold text-navy sm:text-3xl">
+            No open roles right now — but we're always looking for talent.
+          </h2>
+          <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
+            If you think you'd be a good fit for where Lomis.AI is headed,
+            send us your CV. We read every one.
+          </p>
+        </div>
+      </Section>
+
+      <CtaBand
+        title="Think you're a fit?"
+        description="Send us your CV and tell us why."
+        ctaLabel="Get in Touch"
+      />
+    </>
+  );
+}
