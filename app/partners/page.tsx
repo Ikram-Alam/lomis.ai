@@ -5,11 +5,13 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import CtaBand from "@/components/shared/CtaBand";
 import PageHero from "@/components/shared/PageHero";
 import { partnerBenefits } from "@/lib/data/partners";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Partners",
   description: "How Lomis.AI's growing network of partners, developers and innovators extends delivery capability.",
-};
+  path: "/partners",
+});
 
 export default function PartnersPage() {
   return (

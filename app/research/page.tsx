@@ -6,12 +6,14 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import CtaBand from "@/components/shared/CtaBand";
 import PageHero from "@/components/shared/PageHero";
 import { researchAreas } from "@/lib/data/research";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Research & Innovation",
   description:
     "How Lomis.AI's research pipeline turns real deployed work into products — across AI, agentic systems, automation and cloud.",
-};
+  path: "/research",
+});
 
 export default function ResearchPage() {
   return (

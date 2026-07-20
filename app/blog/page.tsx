@@ -3,11 +3,13 @@ import EmailCapture from "@/components/shared/EmailCapture";
 import Section from "@/components/ui/Section";
 import PageHero from "@/components/shared/PageHero";
 import { blogCategories, blogPosts } from "@/lib/data/blog";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Insights",
   description: "AI trends, case studies, enterprise tech and company news from Lomis.AI.",
-};
+  path: "/blog",
+});
 
 export default function BlogPage() {
   return (

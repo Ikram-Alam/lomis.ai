@@ -4,12 +4,14 @@ import CaseStudyGrid from "@/components/portfolio/CaseStudyGrid";
 import Section from "@/components/ui/Section";
 import CtaBand from "@/components/shared/CtaBand";
 import PageHero from "@/components/shared/PageHero";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Portfolio",
   description:
     "A sample of the AI, enterprise systems and automation projects Lomis.AI has researched, built and deployed.",
-};
+  path: "/portfolio",
+});
 
 export default function PortfolioPage() {
   return (

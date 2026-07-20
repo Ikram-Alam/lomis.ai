@@ -5,12 +5,14 @@ import Section from "@/components/ui/Section";
 import CtaBand from "@/components/shared/CtaBand";
 import PageHero from "@/components/shared/PageHero";
 import { services } from "@/lib/data/services";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Services",
   description:
     "AI & data science, agentic automation, enterprise systems, software development, cloud engineering and more — full-spectrum capability, one delivery team.",
-};
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (

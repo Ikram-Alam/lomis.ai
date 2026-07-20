@@ -4,12 +4,14 @@ import Section from "@/components/ui/Section";
 import EmailCapture from "@/components/shared/EmailCapture";
 import PageHero from "@/components/shared/PageHero";
 import { productDomains } from "@/lib/data/products";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Products",
   description:
     "Products built from Lomis.AI's real deployed research — across education, finance, MIS, ML, automation and cloud. Coming soon.",
-};
+  path: "/products",
+});
 
 export default function ProductsPage() {
   return (

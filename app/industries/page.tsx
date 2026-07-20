@@ -5,12 +5,14 @@ import Section from "@/components/ui/Section";
 import CtaBand from "@/components/shared/CtaBand";
 import PageHero from "@/components/shared/PageHero";
 import { industries } from "@/lib/data/industries";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Industries",
   description:
     "Industries Lomis.AI serves — education, finance, enterprise & MIS, retail, manufacturing and public sector.",
-};
+  path: "/industries",
+});
 
 export default function IndustriesPage() {
   return (

@@ -5,11 +5,13 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import CtaBand from "@/components/shared/CtaBand";
 import PageHero from "@/components/shared/PageHero";
 import { values } from "@/lib/data/about";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Careers",
   description: "Why work at Lomis.AI, and how to reach us about future openings.",
-};
+  path: "/careers",
+});
 
 export default function CareersPage() {
   return (

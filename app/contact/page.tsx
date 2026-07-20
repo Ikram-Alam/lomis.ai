@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import ContactForm from "@/components/contact/ContactForm";
 import Section from "@/components/ui/Section";
 import PageHero from "@/components/shared/PageHero";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Contact",
-  description: "Tell us about your challenge — let's build your next orbit.",
-};
+  description:
+    "Contact Lomis.AI for AI consulting, enterprise software development and automation projects. Tell us about your challenge — let's build your next orbit.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

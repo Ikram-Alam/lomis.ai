@@ -4,6 +4,7 @@ import Section from "@/components/ui/Section";
 import CtaBand from "@/components/shared/CtaBand";
 import PageHero from "@/components/shared/PageHero";
 import { caseStudies } from "@/lib/data/case-studies";
+import { buildMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return caseStudies.map((project) => ({ slug: project.slug }));
@@ -17,10 +18,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = caseStudies.find((c) => c.slug === slug);
   if (!project) return {};
-  return {
+  return buildMetadata({
     title: project.title,
     description: project.outcome,
-  };
+    path: `/portfolio/${project.slug}`,
+  });
 }
 
 export default async function CaseStudyDetailPage({

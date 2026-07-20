@@ -6,12 +6,14 @@ import StoryTimeline from "@/components/about/StoryTimeline";
 import Values from "@/components/about/Values";
 import CtaBand from "@/components/shared/CtaBand";
 import PageHero from "@/components/shared/PageHero";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "About Us",
   description:
     "Lomis.AI started as a one-person effort in 2023 and has grown into a delivery team building AI-first, human-centered technology.",
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

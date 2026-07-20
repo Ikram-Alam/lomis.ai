@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { LegalSection } from "@/components/shared/LegalContent";
 import Section from "@/components/ui/Section";
 import PageHero from "@/components/shared/PageHero";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Terms of Service",
   description: "The terms that govern your use of the Lomis.AI website.",
-};
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

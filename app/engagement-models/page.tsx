@@ -5,11 +5,13 @@ import Section from "@/components/ui/Section";
 import CtaBand from "@/components/shared/CtaBand";
 import PageHero from "@/components/shared/PageHero";
 import { engagementModels } from "@/lib/data/engagement-models";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Engagement Models",
   description: "How to work with Lomis.AI — B2B, B2B2P and partnership models.",
-};
+  path: "/engagement-models",
+});
 
 export default function EngagementModelsPage() {
   return (
