@@ -5,16 +5,21 @@ import Link from "next/link";
 import { useState } from "react";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
+import ServicesDropdown from "@/components/layout/ServicesDropdown";
+import { services } from "@/lib/data/services";
 
 const NAV_LINKS = [
   { href: "/about", label: "About" },
-  { href: "/services", label: "Services" },
   { href: "/portfolio", label: "Portfolio" },
-  { href: "/products", label: "Products" },
+  // { href: "/products", label: "Products" },
+  { href: "/research", label: "Research & Innovation" },
+  { href: "/blog", label: "Blogs" },
+  { href: "/careers", label: "Careers" },
 ];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-surface/90 backdrop-blur">
@@ -26,8 +31,15 @@ export default function Header() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
-          {NAV_LINKS.map((link) => (
+        <nav className="hidden items-center gap-6 md:flex">
+          <Link
+            href="/about"
+            className="text-sm font-medium text-foreground/80 transition-colors hover:text-navy"
+          >
+            About
+          </Link>
+          <ServicesDropdown />
+          {NAV_LINKS.slice(1).map((link) => (
             <Link
               key={link.href}
               href={link.href}
@@ -60,9 +72,60 @@ export default function Header() {
       </Container>
 
       {open && (
-        <div className="border-t border-border bg-surface md:hidden">
+        <div className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-border bg-surface md:hidden">
           <Container className="flex flex-col gap-1 py-4">
-            {NAV_LINKS.map((link) => (
+            <Link
+              href="/about"
+              onClick={() => setOpen(false)}
+              className="rounded-md px-2 py-3 text-base font-medium text-foreground/80 hover:bg-background hover:text-navy"
+            >
+              About
+            </Link>
+
+            <div>
+              <button
+                type="button"
+                onClick={() => setMobileServicesOpen((v) => !v)}
+                aria-expanded={mobileServicesOpen}
+                className="flex w-full items-center justify-between rounded-md px-2 py-3 text-base font-medium text-foreground/80 hover:bg-background hover:text-navy"
+              >
+                Services
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  className={`transition-transform ${mobileServicesOpen ? "rotate-180" : ""}`}
+                >
+                  <path d="M2.5 4.5L6 8l3.5-3.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+              {mobileServicesOpen && (
+                <div className="flex flex-col gap-1 pl-4">
+                  {services.map((service) => (
+                    <Link
+                      key={service.slug}
+                      href={`/services/${service.slug}`}
+                      onClick={() => setOpen(false)}
+                      className="rounded-md px-2 py-2 text-sm font-medium text-foreground/70 hover:bg-background hover:text-navy"
+                    >
+                      {service.name}
+                    </Link>
+                  ))}
+                  <Link
+                    href="/services"
+                    onClick={() => setOpen(false)}
+                    className="rounded-md px-2 py-2 text-sm font-semibold text-navy hover:text-accent"
+                  >
+                    View All Services &rarr;
+                  </Link>
+                </div>
+              )}
+            </div>
+
+            {NAV_LINKS.slice(1).map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
@@ -72,7 +135,7 @@ export default function Header() {
                 {link.label}
               </Link>
             ))}
-            <Button href="/contact" className="mt-2 w-full" >
+            <Button href="/contact" className="mt-2 w-full">
               Talk to Us
             </Button>
           </Container>
