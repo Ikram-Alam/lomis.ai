@@ -8,6 +8,8 @@ import ServicesSnapshot from "@/components/home/ServicesSnapshot";
 import StoryTeaser from "@/components/home/StoryTeaser";
 import TrustBar from "@/components/home/TrustBar";
 
+export const dynamic = "force-dynamic";
+
 export default function Home() {
   return (
     <>

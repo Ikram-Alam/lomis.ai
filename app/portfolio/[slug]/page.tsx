@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import Section from "@/components/ui/Section";
 import CtaBand from "@/components/shared/CtaBand";
 import PageHero from "@/components/shared/PageHero";
-import { caseStudies } from "@/lib/data/case-studies";
+import { getProjectBySlug } from "@/lib/portfolio-store";
 import { buildMetadata } from "@/lib/seo";
 
-export function generateStaticParams() {
-  return caseStudies.map((project) => ({ slug: project.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -16,7 +15,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const project = caseStudies.find((c) => c.slug === slug);
+  const project = await getProjectBySlug(slug);
   if (!project) return {};
   return buildMetadata({
     title: project.title,
@@ -31,7 +30,7 @@ export default async function CaseStudyDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = caseStudies.find((c) => c.slug === slug);
+  const project = await getProjectBySlug(slug);
 
   if (!project) {
     notFound();
@@ -40,6 +39,21 @@ export default async function CaseStudyDetailPage({
   return (
     <>
       <PageHero eyebrow={project.industry} title={project.title} />
+
+      {project.imageUrl && (
+        <Section className="pb-0 sm:pb-0 lg:pb-0">
+          <div className="clip-corner relative aspect-[21/9] w-full overflow-hidden">
+            <Image
+              src={project.imageUrl}
+              alt={project.title}
+              fill
+              sizes="100vw"
+              priority
+              className="object-cover"
+            />
+          </div>
+        </Section>
+      )}
 
       <Section>
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-3">

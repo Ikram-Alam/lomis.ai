@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
-import { caseStudies } from "@/lib/data/case-studies";
 import { services } from "@/lib/data/services";
 import { getAllPosts } from "@/lib/blog-store";
+import { getActiveProjects } from "@/lib/portfolio-store";
 import { SITE_URL } from "@/lib/seo";
 
 const STATIC_ROUTES = [
@@ -38,9 +38,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  const caseStudyEntries = caseStudies.map((project) => ({
+  const projects = await getActiveProjects().catch(() => []);
+  const caseStudyEntries = projects.map((project) => ({
     url: `${SITE_URL}/portfolio/${project.slug}`,
-    lastModified: now,
+    lastModified: new Date(project.updatedAt),
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));

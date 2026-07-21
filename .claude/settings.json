@@ -9,7 +9,10 @@
       "Bash(node /d/Lomis/lomis/careers-test.mjs)",
       "Bash(node /d/Lomis/lomis/cleanup-test.mjs)",
       "Bash(git -C /d/Lomis/lomis status --short)",
-      "Bash(echo \"exit: $?\")"
+      "Bash(echo \"exit: $?\")",
+      "Bash(node -e ' *)",
+      "Bash(node /d/Lomis/lomis/portfolio-test.mjs)",
+      "Bash(node /d/Lomis/lomis/cleanup-portfolio-test.mjs)"
     ]
   }
 }

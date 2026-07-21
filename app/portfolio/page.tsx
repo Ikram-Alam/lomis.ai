@@ -4,7 +4,10 @@ import CaseStudyGrid from "@/components/portfolio/CaseStudyGrid";
 import Section from "@/components/ui/Section";
 import CtaBand from "@/components/shared/CtaBand";
 import PageHero from "@/components/shared/PageHero";
+import { getActiveProjects } from "@/lib/portfolio-store";
 import { buildMetadata } from "@/lib/seo";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = buildMetadata({
   title: "Portfolio",
@@ -13,7 +16,9 @@ export const metadata: Metadata = buildMetadata({
   path: "/portfolio",
 });
 
-export default function PortfolioPage() {
+export default async function PortfolioPage() {
+  const projects = await getActiveProjects();
+
   return (
     <>
       <PageHero
@@ -23,7 +28,7 @@ export default function PortfolioPage() {
       />
       <Section>
         <Suspense fallback={null}>
-          <CaseStudyGrid />
+          <CaseStudyGrid projects={projects} />
         </Suspense>
       </Section>
       <CtaBand

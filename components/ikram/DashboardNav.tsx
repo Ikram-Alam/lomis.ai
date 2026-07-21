@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { logout } from "@/app/ikram/actions";
 
-export default function DashboardNav({ active }: { active: "blog" | "jobs" }) {
-  const tabClass = (tab: "blog" | "jobs") =>
+export default function DashboardNav({ active }: { active: "blog" | "jobs" | "portfolio" }) {
+  const tabClass = (tab: "blog" | "jobs" | "portfolio") =>
     `text-sm font-medium ${
       active === tab ? "text-navy underline underline-offset-4" : "text-muted hover:text-navy"
     }`;
@@ -15,6 +15,9 @@ export default function DashboardNav({ active }: { active: "blog" | "jobs" }) {
         </Link>
         <Link href="/ikram/jobs" className={tabClass("jobs")}>
           Jobs
+        </Link>
+        <Link href="/ikram/portfolio" className={tabClass("portfolio")}>
+          Portfolio
         </Link>
       </nav>
       <form action={logout}>

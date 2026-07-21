@@ -1,16 +1,15 @@
 "use client";
 
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
-import Card from "@/components/ui/Card";
-import { caseStudies } from "@/lib/data/case-studies";
+import ProjectCard from "@/components/portfolio/ProjectCard";
+import type { Project } from "@/lib/portfolio-store";
 
-export default function CaseStudyGrid() {
+export default function CaseStudyGrid({ projects }: { projects: Project[] }) {
   const searchParams = useSearchParams();
   const industries = useMemo(
-    () => ["All", ...Array.from(new Set(caseStudies.map((c) => c.industry)))],
-    []
+    () => ["All", ...Array.from(new Set(projects.map((p) => p.industry)))],
+    [projects]
   );
   const initialIndustry = searchParams.get("industry");
   const [active, setActive] = useState(
@@ -18,9 +17,7 @@ export default function CaseStudyGrid() {
   );
 
   const filtered =
-    active === "All"
-      ? caseStudies
-      : caseStudies.filter((project) => project.industry === active);
+    active === "All" ? projects : projects.filter((project) => project.industry === active);
 
   return (
     <div>
@@ -43,21 +40,15 @@ export default function CaseStudyGrid() {
 
       <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map((project) => (
-          <Link key={project.slug} href={`/portfolio/${project.slug}`}>
-            <Card className="h-full">
-              <span className="text-xs font-semibold uppercase tracking-widest text-accent">
-                {project.industry}
-              </span>
-              <h3 className="mt-3 font-display text-lg font-semibold text-navy">
-                {project.title}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted">
-                {project.outcome}
-              </p>
-            </Card>
-          </Link>
+          <ProjectCard key={project.slug} project={project} />
         ))}
       </div>
+
+      {projects.length === 0 && (
+        <p className="mt-10 text-sm text-muted">
+          No projects published yet — check back soon.
+        </p>
+      )}
     </div>
   );
 }

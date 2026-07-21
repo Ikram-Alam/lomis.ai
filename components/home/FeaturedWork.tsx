@@ -1,10 +1,16 @@
 import Link from "next/link";
-import Card from "@/components/ui/Card";
+import ProjectCard from "@/components/portfolio/ProjectCard";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { caseStudies } from "@/lib/data/case-studies";
+import { getActiveProjects } from "@/lib/portfolio-store";
 
-export default function FeaturedWork() {
+export default async function FeaturedWork() {
+  const projects = (await getActiveProjects()).slice(0, 3);
+
+  if (projects.length === 0) {
+    return null;
+  }
+
   return (
     <Section>
       <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
@@ -22,20 +28,8 @@ export default function FeaturedWork() {
       </div>
 
       <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {caseStudies.map((project) => (
-          <Link key={project.slug} href={`/portfolio/${project.slug}`}>
-            <Card className="h-full">
-              <span className="text-xs font-semibold uppercase tracking-widest text-accent">
-                {project.industry}
-              </span>
-              <h3 className="mt-3 font-display text-lg font-semibold text-navy">
-                {project.title}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted">
-                {project.outcome}
-              </p>
-            </Card>
-          </Link>
+        {projects.map((project) => (
+          <ProjectCard key={project.slug} project={project} />
         ))}
       </div>
     </Section>

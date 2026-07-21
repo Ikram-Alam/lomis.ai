@@ -1,4 +1,6 @@
-// Placeholder sample projects — replace with your real 6-7 deployed projects before launch.
+// One-time seed data for the `portfolio_projects` table (see lib/portfolio-store.ts).
+// Only used to populate the DB the first time it's empty — after that, projects are
+// managed entirely through the /ikram/portfolio dashboard and this file is no longer read.
 export type CaseStudy = {
   slug: string;
   industry: string;
