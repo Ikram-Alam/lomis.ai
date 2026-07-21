@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { logout, deleteBlogPost } from "@/app/ikram/actions";
+import { deleteBlogPost } from "@/app/ikram/actions";
+import DashboardNav from "@/components/ikram/DashboardNav";
 import DeleteButton from "@/components/ikram/DeleteButton";
 import NewPostForm from "@/components/ikram/NewPostForm";
 import Container from "@/components/ui/Container";
@@ -11,27 +12,19 @@ export default async function DashboardPage() {
   return (
     <div className="bg-background py-12 sm:py-16">
       <Container>
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="font-display text-2xl font-semibold text-navy sm:text-3xl">
-              Blog Dashboard
-            </h1>
-            <p className="mt-1 text-sm text-muted">
-              Publish and manage posts on{" "}
-              <Link href="/blog" className="underline underline-offset-4">
-                /blog
-              </Link>
-              .
-            </p>
-          </div>
-          <form action={logout}>
-            <button
-              type="submit"
-              className="text-sm font-medium text-muted hover:text-navy"
-            >
-              Sign Out
-            </button>
-          </form>
+        <DashboardNav active="blog" />
+
+        <div className="mt-8">
+          <h1 className="font-display text-2xl font-semibold text-navy sm:text-3xl">
+            Blog Dashboard
+          </h1>
+          <p className="mt-1 text-sm text-muted">
+            Publish and manage posts on{" "}
+            <Link href="/blog" className="underline underline-offset-4">
+              /blog
+            </Link>
+            .
+          </p>
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.2fr]">

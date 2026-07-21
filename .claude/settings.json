@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node dbtest.mjs)",
+      "Bash(disown)",
+      "Bash(echo \"started with pid $!\")",
+      "Bash(timeout 30 bash -c 'until curl -sf http://localhost:3000/careers >/dev/null; do sleep 1; done')",
+      "Bash(curl -s http://localhost:3000/careers)",
+      "Bash(node /d/Lomis/lomis/careers-test.mjs)",
+      "Bash(node /d/Lomis/lomis/cleanup-test.mjs)",
+      "Bash(git -C /d/Lomis/lomis status --short)",
+      "Bash(echo \"exit: $?\")"
+    ]
+  }
+}
