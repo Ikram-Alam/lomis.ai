@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import Card from "@/components/ui/Card";
 import EmailCapture from "@/components/shared/EmailCapture";
 import Section from "@/components/ui/Section";
 import PageHero from "@/components/shared/PageHero";
-import { blogCategories, blogPosts } from "@/lib/data/blog";
+import { blogCategories } from "@/lib/data/blog";
+import { getAllPosts } from "@/lib/blog-store";
 import { buildMetadata } from "@/lib/seo";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = buildMetadata({
   title: "Insights",
@@ -11,7 +16,9 @@ export const metadata: Metadata = buildMetadata({
   path: "/blog",
 });
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  const posts = await getAllPosts();
+
   return (
     <>
       <PageHero
@@ -32,9 +39,31 @@ export default function BlogPage() {
           ))}
         </div>
 
+        {posts.length > 0 && (
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {posts.map((post) => (
+              <Link key={post.slug} href={`/blog/${post.slug}`}>
+                <Card className="h-full">
+                  <span className="text-xs font-semibold uppercase tracking-widest text-accent">
+                    {post.category}
+                  </span>
+                  <h2 className="mt-3 font-display text-lg font-semibold text-navy">
+                    {post.title}
+                  </h2>
+                  <p className="mt-3 text-sm leading-relaxed text-muted">
+                    {post.excerpt}
+                  </p>
+                  <p className="mt-4 text-xs text-muted">
+                    {new Date(post.date).toLocaleDateString()}
+                  </p>
+                </Card>
+              </Link>
+            ))}
+          </div>
+        )}
       </Section>
 
-      {blogPosts.length === 0 && (
+      {posts.length === 0 && (
         <Section className="bg-navy text-white" containerClassName="text-center">
           <h2 className="font-display text-2xl font-semibold sm:text-3xl">
             Our first post is on the way.

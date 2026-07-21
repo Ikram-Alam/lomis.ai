@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { caseStudies } from "@/lib/data/case-studies";
 import { services } from "@/lib/data/services";
+import { getAllPosts } from "@/lib/blog-store";
 import { SITE_URL } from "@/lib/seo";
 
 const STATIC_ROUTES = [
@@ -20,7 +21,7 @@ const STATIC_ROUTES = [
   { path: "/terms", priority: 0.2 },
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
 
   const staticEntries = STATIC_ROUTES.map((route) => ({
@@ -44,5 +45,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticEntries, ...serviceEntries, ...caseStudyEntries];
+  const posts = await getAllPosts().catch(() => []);
+  const blogEntries = posts.map((post) => ({
+    url: `${SITE_URL}/blog/${post.slug}`,
+    lastModified: new Date(post.date),
+    changeFrequency: "monthly" as const,
+    priority: 0.5,
+  }));
+
+  return [...staticEntries, ...serviceEntries, ...caseStudyEntries, ...blogEntries];
 }
