@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Card from "@/components/ui/Card";
 import Section from "@/components/ui/Section";
 import EmailCapture from "@/components/shared/EmailCapture";
 import PageHero from "@/components/shared/PageHero";
-import { productDomains } from "@/lib/data/products";
+import ProductLaunchSplit from "@/components/products/ProductLaunchSplit";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -23,25 +22,7 @@ export default function ProductsPage() {
       />
 
       <Section>
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {productDomains.map((domain) => (
-            <Card key={domain.name}>
-              <span
-                aria-hidden
-                className="inline-block h-2.5 w-2.5 rotate-45 bg-accent"
-              />
-              <h3 className="mt-4 font-display text-lg font-semibold text-navy">
-                {domain.name}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                {domain.teaser}
-              </p>
-              <span className="mt-4 inline-block text-xs font-semibold uppercase tracking-widest text-accent">
-                Coming Soon
-              </span>
-            </Card>
-          ))}
-        </div>
+        <ProductLaunchSplit />
       </Section>
 
       <Section className="bg-navy text-white" containerClassName="text-center">

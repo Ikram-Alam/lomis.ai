@@ -7,6 +7,7 @@ import CtaBand from "@/components/shared/CtaBand";
 import PageHero from "@/components/shared/PageHero";
 import { researchAreas } from "@/lib/data/research";
 import { buildMetadata } from "@/lib/seo";
+import ProductsTeaser from "@/components/home/ProductsTeaser";
 
 export const metadata: Metadata = buildMetadata({
   title: "Research & Innovation",
@@ -23,7 +24,7 @@ export default function ResearchPage() {
         title="Research that ships"
         description="We don't research for its own sake. Everything we investigate is aimed at a product or a client problem we're actually solving."
       />
-
+      <ProductsTeaser />
       <Section>
         <SectionHeading
           eyebrow="Our Philosophy"

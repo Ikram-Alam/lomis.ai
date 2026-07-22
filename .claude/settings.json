@@ -27,7 +27,9 @@
       "Bash(npm run *)",
       "Bash(node /d/Lomis/lomis/cleanup-blog-test.mjs)",
       "Bash(node /d/Lomis/lomis/reorder-test.mjs)",
-      "Bash(node /d/Lomis/lomis/cleanup-reorder-test.mjs)"
+      "Bash(node /d/Lomis/lomis/cleanup-reorder-test.mjs)",
+      "Bash(timeout 30 bash -c 'until curl -sf http://localhost:3000/products >/dev/null; do sleep 1; done')",
+      "Bash(node /d/Lomis/lomis/products-shot.mjs)"
     ]
   }
 }
