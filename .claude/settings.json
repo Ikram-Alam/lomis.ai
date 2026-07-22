@@ -25,7 +25,9 @@
       "Bash(tasklist //FI \"IMAGENAME eq headless_shell.exe\")",
       "Bash(rm -f /d/Lomis/lomis/.dev-server.log)",
       "Bash(npm run *)",
-      "Bash(node /d/Lomis/lomis/cleanup-blog-test.mjs)"
+      "Bash(node /d/Lomis/lomis/cleanup-blog-test.mjs)",
+      "Bash(node /d/Lomis/lomis/reorder-test.mjs)",
+      "Bash(node /d/Lomis/lomis/cleanup-reorder-test.mjs)"
     ]
   }
 }

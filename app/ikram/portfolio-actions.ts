@@ -10,6 +10,7 @@ import {
   getProjectById,
   setProjectActive,
   updateProject,
+  updateProjectsOrder,
 } from "@/lib/portfolio-store";
 
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
@@ -179,4 +180,15 @@ export async function deleteProjectPosting(id: number) {
   revalidatePath("/portfolio");
   revalidatePath("/");
   redirect("/ikram/portfolio");
+}
+
+export async function reorderProjects(orderedIds: number[]) {
+  if (!(await isAuthenticated())) {
+    redirect("/ikram/login");
+  }
+
+  await updateProjectsOrder(orderedIds);
+  revalidatePath("/ikram/portfolio");
+  revalidatePath("/portfolio");
+  revalidatePath("/");
 }
