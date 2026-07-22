@@ -95,6 +95,33 @@ export async function createPost(input: {
   return newPost;
 }
 
+export async function updatePost(
+  slug: string,
+  input: {
+    title: string;
+    excerpt: string;
+    category: string;
+    content: string;
+  }
+): Promise<StoredBlogPost> {
+  const posts = await readAll();
+  const index = posts.findIndex((post) => post.slug === slug);
+  if (index === -1) {
+    throw new Error("Post not found.");
+  }
+
+  const updated: StoredBlogPost = {
+    ...posts[index],
+    title: input.title,
+    excerpt: input.excerpt,
+    category: input.category,
+    content: input.content,
+  };
+  posts[index] = updated;
+  await writeAll(posts);
+  return updated;
+}
+
 export async function deletePostBySlug(slug: string): Promise<void> {
   const posts = await readAll();
   const filtered = posts.filter((post) => post.slug !== slug);

@@ -101,6 +101,20 @@ export default function EditProjectForm({ project }: { project: Project }) {
       </div>
 
       <div>
+        <label htmlFor="url" className="text-sm font-medium text-navy">
+          Project URL <span className="text-muted">(optional)</span>
+        </label>
+        <input
+          id="url"
+          name="url"
+          type="url"
+          placeholder="https://..."
+          defaultValue={project.url ?? ""}
+          className="mt-2 w-full border border-border bg-surface px-4 py-3 text-sm text-foreground outline-none focus:border-navy"
+        />
+      </div>
+
+      <div>
         <label className="text-sm font-medium text-navy">Current image</label>
         {project.imageUrl ? (
           <div className="relative mt-2 aspect-video w-full max-w-xs overflow-hidden border border-border">

@@ -21,11 +21,25 @@ function readProjectInput(formData: FormData) {
   const challenge = formData.get("challenge")?.toString().trim() ?? "";
   const solution = formData.get("solution")?.toString().trim() ?? "";
   const outcome = formData.get("outcome")?.toString().trim() ?? "";
+  const url = formData.get("url")?.toString().trim() ?? "";
   const technologies = (formData.get("technologies")?.toString() ?? "")
     .split(",")
     .map((tech) => tech.trim())
     .filter(Boolean);
-  return { title, industry, challenge, solution, outcome, technologies };
+  return { title, industry, challenge, solution, outcome, url, technologies };
+}
+
+function validateUrl(url: string): string | null {
+  if (!url) return null;
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+      return "Project URL must start with http:// or https://.";
+    }
+  } catch {
+    return "Project URL is not a valid URL.";
+  }
+  return null;
 }
 
 async function uploadImageIfPresent(
@@ -66,6 +80,11 @@ export async function createProjectPosting(_prevState: unknown, formData: FormDa
     return { error: "All fields, including at least one technology, are required." };
   }
 
+  const urlError = validateUrl(input.url);
+  if (urlError) {
+    return { error: urlError };
+  }
+
   const slugForUpload = input.title
     .toLowerCase()
     .trim()
@@ -80,7 +99,7 @@ export async function createProjectPosting(_prevState: unknown, formData: FormDa
   }
 
   try {
-    await createProject({ ...input, imageUrl });
+    await createProject({ ...input, url: input.url || null, imageUrl });
   } catch (err) {
     return { error: err instanceof Error ? err.message : "Failed to create project." };
   }
@@ -108,6 +127,11 @@ export async function updateProjectPosting(id: number, _prevState: unknown, form
     return { error: "All fields, including at least one technology, are required." };
   }
 
+  const urlError = validateUrl(input.url);
+  if (urlError) {
+    return { error: urlError };
+  }
+
   const existing = await getProjectById(id);
   if (!existing) {
     return { error: "Project not found." };
@@ -123,6 +147,7 @@ export async function updateProjectPosting(id: number, _prevState: unknown, form
 
   await updateProject(id, {
     ...input,
+    url: input.url || null,
     ...(imageUrl ? { imageUrl } : {}),
   });
 

@@ -4,6 +4,8 @@ import EditProjectForm from "@/components/ikram/EditProjectForm";
 import Container from "@/components/ui/Container";
 import { getProjectById } from "@/lib/portfolio-store";
 
+export const dynamic = "force-dynamic";
+
 export default async function EditProjectPage({
   params,
 }: {
@@ -32,7 +34,7 @@ export default async function EditProjectPage({
             Edit Project
           </h1>
           <div className="mt-6">
-            <EditProjectForm project={project} />
+            <EditProjectForm key={project.id} project={project} />
           </div>
         </div>
       </Container>

@@ -6,6 +6,8 @@ import NewProjectForm from "@/components/ikram/NewProjectForm";
 import Container from "@/components/ui/Container";
 import { getAllProjectsAdmin } from "@/lib/portfolio-store";
 
+export const dynamic = "force-dynamic";
+
 export default async function PortfolioDashboardPage() {
   const projects = await getAllProjectsAdmin();
 
@@ -46,7 +48,11 @@ export default async function PortfolioDashboardPage() {
                       {project.industry}
                     </span>
                     <h3 className="mt-1 font-medium text-navy">
-                      <Link href={`/ikram/portfolio/${project.id}`} className="hover:underline">
+                      <Link
+                        href={`/ikram/portfolio/${project.id}`}
+                        prefetch={false}
+                        className="hover:underline"
+                      >
                         {project.title}
                       </Link>
                     </h3>
@@ -62,6 +68,13 @@ export default async function PortfolioDashboardPage() {
                     </span>
                   </div>
                   <div className="flex shrink-0 flex-col items-end gap-2">
+                    <Link
+                      href={`/ikram/portfolio/${project.id}`}
+                      prefetch={false}
+                      className="text-sm font-medium text-navy hover:underline"
+                    >
+                      Edit
+                    </Link>
                     <form action={toggleProjectActive.bind(null, project.id, !project.isActive)}>
                       <button
                         type="submit"

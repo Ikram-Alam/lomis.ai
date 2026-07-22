@@ -85,6 +85,16 @@ export default async function CaseStudyDetailPage({
           </div>
 
           <div className="border-t border-border pt-8 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+            {project.url && (
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="clip-corner-sm mb-8 inline-flex items-center justify-center bg-navy px-6 py-3 text-sm font-medium tracking-wide text-white transition-colors hover:bg-navy-2"
+              >
+                Visit Project &rarr;
+              </a>
+            )}
             <h2 className="text-sm font-semibold uppercase tracking-widest text-muted">
               Technologies
             </h2>

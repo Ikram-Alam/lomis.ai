@@ -6,6 +6,8 @@ import NewPostForm from "@/components/ikram/NewPostForm";
 import Container from "@/components/ui/Container";
 import { getAllPosts } from "@/lib/blog-store";
 
+export const dynamic = "force-dynamic";
+
 export default async function DashboardPage() {
   const posts = await getAllPosts();
 
@@ -50,9 +52,18 @@ export default async function DashboardPage() {
                       {new Date(post.date).toLocaleDateString()}
                     </p>
                   </div>
-                  <form action={deleteBlogPost.bind(null, post.slug)}>
-                    <DeleteButton />
-                  </form>
+                  <div className="flex shrink-0 flex-col items-end gap-2">
+                    <Link
+                      href={`/ikram/blog/${post.slug}`}
+                      prefetch={false}
+                      className="text-sm font-medium text-navy hover:underline"
+                    >
+                      Edit
+                    </Link>
+                    <form action={deleteBlogPost.bind(null, post.slug)}>
+                      <DeleteButton />
+                    </form>
+                  </div>
                 </div>
               ))}
             </div>

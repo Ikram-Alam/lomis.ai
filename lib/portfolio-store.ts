@@ -11,6 +11,7 @@ export type Project = {
   outcome: string;
   technologies: string[];
   imageUrl: string | null;
+  url: string | null;
   isActive: boolean;
   createdAt: string;
   updatedAt: string;
@@ -26,6 +27,7 @@ type ProjectRow = {
   outcome: string;
   technologies: string[];
   image_url: string | null;
+  url: string | null;
   is_active: boolean;
   created_at: string;
   updated_at: string;
@@ -42,6 +44,7 @@ function mapProject(row: ProjectRow): Project {
     outcome: row.outcome,
     technologies: row.technologies,
     imageUrl: row.image_url,
+    url: row.url,
     isActive: row.is_active,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
@@ -64,11 +67,14 @@ function ensureSchema(): Promise<void> {
           outcome TEXT NOT NULL,
           technologies TEXT[] NOT NULL DEFAULT '{}',
           image_url TEXT,
+          url TEXT,
           is_active BOOLEAN NOT NULL DEFAULT true,
           created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
           updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
         );
       `);
+      // Table may already exist from before the `url` column was introduced.
+      await query(`ALTER TABLE portfolio_projects ADD COLUMN IF NOT EXISTS url TEXT;`);
 
       const { rows } = await query<{ count: string }>(
         `SELECT COUNT(*) AS count FROM portfolio_projects`
@@ -147,6 +153,7 @@ export async function createProject(input: {
   outcome: string;
   technologies: string[];
   imageUrl?: string | null;
+  url?: string | null;
 }): Promise<Project> {
   await ensureSchema();
 
@@ -169,8 +176,8 @@ export async function createProject(input: {
 
   const { rows } = await query<ProjectRow>(
     `INSERT INTO portfolio_projects
-       (slug, title, industry, challenge, solution, outcome, technologies, image_url)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+       (slug, title, industry, challenge, solution, outcome, technologies, image_url, url)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
      RETURNING *`,
     [
       slug,
@@ -181,6 +188,7 @@ export async function createProject(input: {
       input.outcome,
       input.technologies,
       input.imageUrl ?? null,
+      input.url ?? null,
     ]
   );
   return mapProject(rows[0]);
@@ -196,6 +204,7 @@ export async function updateProject(
     outcome: string;
     technologies: string[];
     imageUrl?: string | null;
+    url?: string | null;
   }
 ): Promise<void> {
   await ensureSchema();
@@ -204,7 +213,7 @@ export async function updateProject(
     await query(
       `UPDATE portfolio_projects
        SET title = $2, industry = $3, challenge = $4, solution = $5, outcome = $6,
-           technologies = $7, image_url = $8, updated_at = now()
+           technologies = $7, image_url = $8, url = $9, updated_at = now()
        WHERE id = $1`,
       [
         id,
@@ -215,13 +224,14 @@ export async function updateProject(
         input.outcome,
         input.technologies,
         input.imageUrl,
+        input.url ?? null,
       ]
     );
   } else {
     await query(
       `UPDATE portfolio_projects
        SET title = $2, industry = $3, challenge = $4, solution = $5, outcome = $6,
-           technologies = $7, updated_at = now()
+           technologies = $7, url = $8, updated_at = now()
        WHERE id = $1`,
       [
         id,
@@ -231,6 +241,7 @@ export async function updateProject(
         input.solution,
         input.outcome,
         input.technologies,
+        input.url ?? null,
       ]
     );
   }

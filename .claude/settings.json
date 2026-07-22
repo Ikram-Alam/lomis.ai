@@ -12,7 +12,20 @@
       "Bash(echo \"exit: $?\")",
       "Bash(node -e ' *)",
       "Bash(node /d/Lomis/lomis/portfolio-test.mjs)",
-      "Bash(node /d/Lomis/lomis/cleanup-portfolio-test.mjs)"
+      "Bash(node /d/Lomis/lomis/cleanup-portfolio-test.mjs)",
+      "Bash(timeout 30 bash -c 'until curl -sf http://localhost:3000/portfolio >/dev/null; do sleep 1; done')",
+      "Bash(node /d/Lomis/lomis/edit-test.mjs)",
+      "Bash(node /d/Lomis/lomis/cleanup-edit-test.mjs)",
+      "Bash(node /d/Lomis/lomis/check-project.mjs)",
+      "Bash(node /d/Lomis/lomis/debug-edit.mjs)",
+      "Bash(node /d/Lomis/lomis/debug-edit2.mjs)",
+      "Bash(curl -sf http://localhost:3000/portfolio -o /dev/null -w \"%{http_code}\\\\n\")",
+      "Bash(netstat -ano)",
+      "Bash(tasklist //FI \"IMAGENAME eq chrome.exe\")",
+      "Bash(tasklist //FI \"IMAGENAME eq headless_shell.exe\")",
+      "Bash(rm -f /d/Lomis/lomis/.dev-server.log)",
+      "Bash(npm run *)",
+      "Bash(node /d/Lomis/lomis/cleanup-blog-test.mjs)"
     ]
   }
 }

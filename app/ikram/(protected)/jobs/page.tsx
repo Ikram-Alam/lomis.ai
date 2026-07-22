@@ -6,6 +6,8 @@ import NewJobForm from "@/components/ikram/NewJobForm";
 import Container from "@/components/ui/Container";
 import { getAllJobsAdmin } from "@/lib/jobs-store";
 
+export const dynamic = "force-dynamic";
+
 export default async function JobsDashboardPage() {
   const jobs = await getAllJobsAdmin();
 
@@ -46,7 +48,11 @@ export default async function JobsDashboardPage() {
                       {job.department}
                     </span>
                     <h3 className="mt-1 font-medium text-navy">
-                      <Link href={`/ikram/jobs/${job.id}`} className="hover:underline">
+                      <Link
+                        href={`/ikram/jobs/${job.id}`}
+                        prefetch={false}
+                        className="hover:underline"
+                      >
                         {job.title}
                       </Link>
                     </h3>
@@ -63,6 +69,13 @@ export default async function JobsDashboardPage() {
                     </span>
                   </div>
                   <div className="flex shrink-0 flex-col items-end gap-2">
+                    <Link
+                      href={`/ikram/jobs/${job.id}`}
+                      prefetch={false}
+                      className="text-sm font-medium text-navy hover:underline"
+                    >
+                      Edit
+                    </Link>
                     <form action={toggleJobActive.bind(null, job.id, !job.isActive)}>
                       <button
                         type="submit"

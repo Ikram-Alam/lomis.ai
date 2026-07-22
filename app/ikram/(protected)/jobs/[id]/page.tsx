@@ -6,6 +6,8 @@ import EditJobForm from "@/components/ikram/EditJobForm";
 import Container from "@/components/ui/Container";
 import { getApplicationsForJob, getJobById } from "@/lib/jobs-store";
 
+export const dynamic = "force-dynamic";
+
 export default async function EditJobPage({
   params,
 }: {
@@ -37,7 +39,7 @@ export default async function EditJobPage({
               Edit Job
             </h1>
             <div className="mt-6">
-              <EditJobForm job={job} />
+              <EditJobForm key={job.id} job={job} />
             </div>
           </div>
 
