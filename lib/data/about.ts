@@ -1,7 +1,7 @@
 export const timeline = [
   {
     year: "2023",
-    title: "Lomis.AI is founded",
+    title: "Locus Cloud is founded",
     description: "Started as a one-person effort, built on decades of watching technology evolve.",
   },
   {

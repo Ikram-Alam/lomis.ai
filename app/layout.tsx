@@ -15,13 +15,13 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
 });
 
-const HOME_TITLE = "Lomis.AI — Engineering the Next Orbit of Intelligence";
+const HOME_TITLE = "Locus Cloud — Engineering the Next Orbit of Intelligence";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: HOME_TITLE,
-    template: "%s | Lomis.AI",
+    template: "%s | Locus Cloud",
   },
   description: SITE_DESCRIPTION,
   alternates: { canonical: "/" },

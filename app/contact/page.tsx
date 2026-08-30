@@ -7,7 +7,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: "Contact",
   description:
-    "Contact Lomis.AI for AI consulting, enterprise software development and automation projects. Tell us about your challenge — let's build your next orbit.",
+    "Contact Locus Cloud for AI consulting, enterprise software development and automation projects. Tell us about your challenge — let's build your next orbit.",
   path: "/contact",
 });
 

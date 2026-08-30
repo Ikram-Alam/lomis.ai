@@ -65,7 +65,7 @@ export function ogTemplate({ eyebrow, title }: { eyebrow: string; title: string 
           }}
         />
         <span style={{ fontSize: 32, fontWeight: 700, color: "#FFFFFF" }}>
-          Lomis<span style={{ color: "#E2A53A" }}>.AI</span>
+          Locus Cloud
         </span>
       </div>
     </div>

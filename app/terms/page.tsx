@@ -6,7 +6,7 @@ import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
   title: "Terms of Service",
-  description: "The terms that govern your use of the Lomis.AI website.",
+  description: "The terms that govern your use of the Locus Cloud website.",
   path: "/terms",
 });
 
@@ -26,7 +26,7 @@ export default function TermsPage() {
           <LegalSection title="Use of This Site">
             <p>
               This website is provided for informational purposes about
-              Lomis.AI&apos;s services. You agree not to misuse the site,
+              Locus Cloud&apos;s services. You agree not to misuse the site,
               attempt to disrupt its operation, or use it for any unlawful
               purpose.
             </p>
@@ -35,7 +35,7 @@ export default function TermsPage() {
           <LegalSection title="Intellectual Property">
             <p>
               All content on this site — including text, graphics, logos and
-              the Lomis.AI brand mark — is the property of Lomis.AI and may
+              the Locus Cloud brand mark — is the property of Locus Cloud and may
               not be reproduced without permission.
             </p>
           </LegalSection>
@@ -45,13 +45,13 @@ export default function TermsPage() {
               This site and its content are provided &ldquo;as is&rdquo;
               without warranties of any kind. Engagement terms for specific
               projects are governed separately by signed agreements between
-              Lomis.AI and the client.
+              Locus Cloud and the client.
             </p>
           </LegalSection>
 
           <LegalSection title="Limitation of Liability">
             <p>
-              Lomis.AI is not liable for any indirect, incidental or
+              Locus Cloud is not liable for any indirect, incidental or
               consequential damages arising from your use of this site.
             </p>
           </LegalSection>

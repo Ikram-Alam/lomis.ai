@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
-export const SITE_NAME = "Lomis.AI";
+export const SITE_NAME = "Locus Cloud";
 export const SITE_URL = "https://lomis.space";
 export const SITE_DESCRIPTION =
-  "Lomis.AI is an AI-first technology company that turns ideas into scalable, intelligent, future-ready solutions — combining human expertise with AI.";
+  "Locus Cloud is an AI-first technology company that turns ideas into scalable, intelligent, future-ready solutions — combining human expertise with AI.";
 
 export function buildMetadata({
   title,

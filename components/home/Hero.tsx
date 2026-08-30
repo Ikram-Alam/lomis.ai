@@ -13,9 +13,9 @@ export default function Hero() {
 
       <Container className="relative grid grid-cols-1 items-center gap-12 py-16 sm:py-24 lg:grid-cols-[1.1fr_0.9fr] lg:gap-8 lg:py-32">
         <div>
-          <span className="text-sm font-semibold uppercase tracking-widest text-accent">
+          {/* <span className="text-sm font-semibold uppercase tracking-widest text-accent">
             AI-First Technology Company
-          </span>
+          </span> */}
           <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.1] tracking-tight text-navy sm:text-5xl lg:text-6xl">
             Engineering the Next Orbit of Intelligence
           </h1>
@@ -28,7 +28,7 @@ export default function Hero() {
             <Button href="/contact" variant="primary">
               Start a Project
             </Button>
-            <Button href="/portfolio" variant="ghost">
+            <Button href="/portfolio" variant="secondary">
               Explore Our Work
             </Button>
           </div>
@@ -52,7 +52,7 @@ export default function Hero() {
           </svg>
           <Image
             src="/lomis-logo-mark.png"
-            alt="Lomis.AI orbit mark"
+            alt="Locus Cloud orbit mark"
             width={220}
             height={220}
             priority

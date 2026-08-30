@@ -11,7 +11,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: "About Us",
   description:
-    "Lomis.AI started as a one-person effort in 2023 and has grown into a delivery team building AI-first, human-centered technology.",
+    "Locus Cloud started as a one-person effort in 2023 and has grown into a delivery team building AI-first, human-centered technology.",
   path: "/about",
 });
 

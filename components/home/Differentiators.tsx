@@ -6,7 +6,7 @@ export default function Differentiators() {
   return (
     <Section className="bg-navy text-white">
       <SectionHeading
-        eyebrow="Why Lomis.AI"
+        eyebrow="Why Locus Cloud"
         title="Built differently, on purpose"
         invert
       />

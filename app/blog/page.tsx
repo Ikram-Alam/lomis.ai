@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = buildMetadata({
   title: "Insights",
-  description: "AI trends, case studies, enterprise tech and company news from Lomis.AI.",
+  description: "AI trends, case studies, enterprise tech and company news from Locus Cloud.",
   path: "/blog",
 });
 

@@ -14,7 +14,7 @@ export default function FounderNote() {
           <div className="relative aspect-[4/5] w-full overflow-hidden rounded-full border border-border bg-surface">
             <Image
               src="/founder.png"
-              alt="Founder of Lomis.AI"
+              alt="Founder of Locus Cloud"
               fill
               sizes="(min-width: 1024px) 320px, 320px"
               className="object-cover"
@@ -29,13 +29,13 @@ export default function FounderNote() {
           </span>
           <blockquote className="mt-5 font-display text-xl font-medium leading-relaxed text-navy sm:text-2xl">
             &ldquo;I&apos;ve watched technology move from floppy disks to the
-            cloud to intelligent systems. Lomis.AI started as a one-person
+            cloud to intelligent systems. Locus Cloud started as a one-person
             effort because I believe that shift isn&apos;t finished — and I
             wanted to help businesses build for what&apos;s next, not just
             catch up to what&apos;s already here.&rdquo;
           </blockquote>
           <p className="mt-6 text-sm font-semibold text-muted">
-            &mdash; Founder, Lomis.AI
+            &mdash; Founder, Locus Cloud
           </p>
         </div>
       </div>

@@ -1,7 +1,7 @@
 export const partnerBenefits = [
   {
     title: "Extend your delivery capacity",
-    description: "Bring Lomis.AI in to cover the AI, engineering or enterprise-systems work your team doesn't have bandwidth for.",
+    description: "Bring Locus Cloud in to cover the AI, engineering or enterprise-systems work your team doesn't have bandwidth for.",
   },
   {
     title: "Co-develop with us",
