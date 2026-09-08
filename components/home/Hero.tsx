@@ -51,8 +51,8 @@ export default function Hero() {
             />
           </svg>
           <Image
-            src="/lomis-logo-mark.png"
-            alt="Locus Cloud orbit mark"
+            src="/bucky-logo-mark.png"
+            alt="Bucky AI logo mark"
             width={220}
             height={220}
             priority

@@ -15,15 +15,33 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
 });
 
-const HOME_TITLE = "Locus Cloud — Engineering the Next Orbit of Intelligence";
+const HOME_TITLE = "Bucky AI — Intelligent Software, Built for What Comes Next";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: HOME_TITLE,
-    template: "%s | Locus Cloud",
+    template: "%s | Bucky AI",
   },
   description: SITE_DESCRIPTION,
+  keywords: [
+    "Bucky AI",
+    "AI development company",
+    "AI consulting",
+    "enterprise software development",
+    "AI automation",
+    "machine learning",
+    "data science",
+  ],
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "technology",
+  icons: {
+    icon: "/bucky-logo-mark.png",
+    apple: "/bucky-logo-mark.png",
+  },
   alternates: { canonical: "/" },
   openGraph: {
     title: HOME_TITLE,
@@ -50,7 +68,7 @@ const organizationJsonLd = {
   "@type": "Organization",
   name: SITE_NAME,
   url: SITE_URL,
-  logo: `${SITE_URL}/lomis-logo-mark.png`,
+  logo: `${SITE_URL}/bucky-logo-mark.png`,
   description: SITE_DESCRIPTION,
   sameAs: ["https://www.linkedin.com"],
 };

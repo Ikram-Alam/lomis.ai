@@ -10,7 +10,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: "Industries",
   description:
-    "Industries Locus Cloud serves — education, finance, enterprise & MIS, retail, manufacturing and public sector.",
+    "Industries Bucky AI serves — education, finance, enterprise & MIS, retail, manufacturing and public sector.",
   path: "/industries",
 });
 

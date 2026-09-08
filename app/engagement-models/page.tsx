@@ -9,7 +9,7 @@ import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
   title: "Engagement Models",
-  description: "How to work with Locus Cloud — B2B, B2B2P and partnership models.",
+  description: "How to work with Bucky AI — B2B, B2B2P and partnership models.",
   path: "/engagement-models",
 });
 
@@ -19,7 +19,7 @@ export default function EngagementModelsPage() {
       <PageHero
         eyebrow="How We Work"
         title="Engagement models built to fit"
-        description="Every relationship with Locus Cloud starts differently. Here's how to find the one that fits."
+        description="Every relationship with Bucky AI starts differently. Here's how to find the one that fits."
       />
 
       <Section>

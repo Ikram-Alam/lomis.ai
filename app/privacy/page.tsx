@@ -6,7 +6,7 @@ import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
   title: "Privacy Policy",
-  description: "How Locus Cloud collects, uses and protects your information.",
+  description: "How Bucky AI collects, uses and protects your information.",
   path: "/privacy",
 });
 

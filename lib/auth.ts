@@ -1,7 +1,7 @@
 import crypto from "crypto";
 import { cookies } from "next/headers";
 
-const COOKIE_NAME = "lomis_admin_session";
+const COOKIE_NAME = "bucky_admin_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7;
 
 function sign(value: string): string {

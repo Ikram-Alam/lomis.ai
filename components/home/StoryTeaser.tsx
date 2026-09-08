@@ -6,7 +6,7 @@ export default function StoryTeaser() {
     <Section className="bg-surface">
       <div className="mx-auto max-w-3xl text-center">
         <span className="text-sm font-semibold uppercase tracking-widest text-accent">
-          The Locus Cloud Story
+          The Bucky AI Story
         </span>
         <p className="mt-4 font-display text-2xl font-medium leading-snug text-navy sm:text-3xl">
           From floppy disks, to the cloud, to intelligent systems — we&apos;ve

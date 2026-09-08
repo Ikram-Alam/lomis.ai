@@ -8,7 +8,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: "Products",
   description:
-    "Products built from Locus Cloud's real deployed research — across education, finance, MIS, ML, automation and cloud. Coming soon.",
+    "Products built from Bucky AI's real deployed research — across education, finance, MIS, ML, automation and cloud. Coming soon.",
   path: "/products",
 });
 

@@ -45,14 +45,14 @@ export default function Footer() {
         <div>
           <div className="flex items-center gap-2">
             <Image
-              src="/lomis-logo-mark.png"
-              alt="Locus Cloud"
+              src="/bucky-logo-mark.png"
+              alt="Bucky AI"
               width={28}
               height={28}
               className="brightness-0 invert"
             />
             <span className="font-display text-lg font-semibold tracking-tight">
-              Locus Cloud
+              Bucky AI
             </span>
           </div>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">
@@ -92,7 +92,7 @@ export default function Footer() {
 
       <div className="border-t border-white/10">
         <Container className="flex flex-col items-center justify-between gap-2 py-6 text-xs text-white/50 sm:flex-row">
-          <span>&copy; {new Date().getFullYear()} Locus Cloud. All rights reserved.</span>
+          <span>&copy; {new Date().getFullYear()} Bucky AI. All rights reserved.</span>
           <span>Building what comes next.</span>
         </Container>
       </div>

@@ -45,7 +45,7 @@ export default function ServicesPage() {
 
       <CtaBand
         title="Not sure which service you need?"
-        description="Tell us the problem, and we'll tell you which parts of Locus Cloud apply."
+        description="Tell us the problem, and we'll tell you which parts of Bucky AI apply."
         ctaLabel="Talk to Us"
       />
     </>

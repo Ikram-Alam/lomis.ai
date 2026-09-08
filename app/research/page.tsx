@@ -12,7 +12,7 @@ import ProductsTeaser from "@/components/home/ProductsTeaser";
 export const metadata: Metadata = buildMetadata({
   title: "Research & Innovation",
   description:
-    "How Locus Cloud's research pipeline turns real deployed work into products — across AI, agentic systems, automation and cloud.",
+    "How Bucky AI's research pipeline turns real deployed work into products — across AI, agentic systems, automation and cloud.",
   path: "/research",
 });
 

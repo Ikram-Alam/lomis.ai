@@ -12,7 +12,7 @@ export default function LoginPage() {
     <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center bg-background px-6 py-16 sm:min-h-[calc(100vh-5rem)]">
       <div className="w-full max-w-sm">
         <div className="flex flex-col items-center text-center">
-          <Image src="/lomis-logo-mark.png" alt="Locus Cloud" width={40} height={40} />
+          <Image src="/bucky-logo-mark.png" alt="Bucky AI" width={40} height={40} />
           <h1 className="mt-4 font-display text-xl font-semibold text-navy">
             Dashboard Sign In
           </h1>

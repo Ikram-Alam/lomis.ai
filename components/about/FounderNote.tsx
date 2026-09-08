@@ -14,7 +14,7 @@ export default function FounderNote() {
           <div className="relative aspect-[4/5] w-full overflow-hidden rounded-full border border-border bg-surface">
             <Image
               src="/founder.png"
-              alt="Founder of Locus Cloud"
+              alt="Founder of Bucky AI"
               fill
               sizes="(min-width: 1024px) 320px, 320px"
               className="object-cover"
@@ -28,14 +28,15 @@ export default function FounderNote() {
             Founder&apos;s Note
           </span>
           <blockquote className="mt-5 font-display text-xl font-medium leading-relaxed text-navy sm:text-2xl">
-            &ldquo;I&apos;ve watched technology move from floppy disks to the
-            cloud to intelligent systems. Locus Cloud started as a one-person
-            effort because I believe that shift isn&apos;t finished — and I
-            wanted to help businesses build for what&apos;s next, not just
-            catch up to what&apos;s already here.&rdquo;
+            Technology has evolved from floppy disks to the cloud and now to
+            intelligent systems that are reshaping how businesses operate.
+            Bucky AI began as a one-person vision, driven by a simple belief:
+            the next transformation is already underway. We&apos;re here to help
+            businesses move beyond simply keeping up with technology—to harness
+            intelligence, build what&apos;s next, and shape the future.
           </blockquote>
           <p className="mt-6 text-sm font-semibold text-muted">
-            &mdash; Founder, Locus Cloud
+            &mdash; Founder, Bucky AI
           </p>
         </div>
       </div>

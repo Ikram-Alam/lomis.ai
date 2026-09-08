@@ -18,7 +18,7 @@ export async function generateMetadata({
   if (!job) return {};
   return buildMetadata({
     title: job.title,
-    description: `${job.title} — ${job.location}, ${job.employmentType} at Locus Cloud.`,
+    description: `${job.title} — ${job.location}, ${job.employmentType} at Bucky AI.`,
     path: `/careers/${job.slug}`,
   });
 }

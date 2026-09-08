@@ -25,9 +25,9 @@ export default function Header() {
     <header className="sticky top-0 z-50 border-b border-border bg-surface/90 backdrop-blur">
       <Container className="flex h-16 items-center justify-between sm:h-20">
         <Link href="/" className="flex items-center gap-2" onClick={() => setOpen(false)}>
-          <Image src="/lomis-logo-mark.png" alt="Locus Cloud" width={32} height={32} priority />
+          <Image src="/bucky-logo-mark.png" alt="Bucky AI" width={32} height={32} priority />
           <span className="font-display text-lg font-semibold tracking-tight text-navy">
-            Locus <span className="text-accent">Cloud</span>
+            Bucky <span className="text-accent">AI</span>
           </span>
         </Link>
 
